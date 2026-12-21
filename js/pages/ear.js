@@ -249,6 +249,7 @@ export function renderEar(root) {
     const json = await res.json();
     return (json.results || []).filter(r => r.previewUrl).map(r => ({
       id: r.trackId || Math.random(),
+      title: r.trackName || '',
       artist: r.artistName || '',
       album: r.collectionName || '',
       artwork: (r.artworkUrl100 || '').replace('100x100', '300x300'),
