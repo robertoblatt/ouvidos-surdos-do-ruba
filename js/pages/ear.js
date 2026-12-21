@@ -244,7 +244,7 @@ export function renderEar(root) {
   }
 
   async function fetchItunesDirect(term, limit = 5) {
-    const res = await fetch(`https://itunes.apple.com${encodeURIComponent(term)}&media=music&entity=song&limit=${limit}`);
+    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=${limit}`);
     if (!res.ok) throw new Error('Falha ao consultar catálogo Apple Music.');
     const json = await res.json();
     return (json.results || []).filter(r => r.previewUrl).map(r => ({
@@ -277,7 +277,7 @@ export function renderEar(root) {
       if (/music\.apple\.com/i.test(targetUrl)) {
         const idMatch = targetUrl.match(/[?&]i=(\d+)/) || targetUrl.match(/\/(\d+)(?:\?|$)/);
         if (idMatch) {
-          const lk = await fetch(`https://itunes.apple.com${idMatch[1]}`);
+          const lk = await fetch(`https://itunes.apple.com/lookup?id=${idMatch[1]}`);
           const lj = await lk.json();
           const item = (lj.results || []).find(r => r.previewUrl);
           if (item) {
