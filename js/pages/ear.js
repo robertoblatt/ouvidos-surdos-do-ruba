@@ -439,6 +439,8 @@ export function renderEar(root) {
   function activateMaterial(material) {
     activeMaterial = material;
     resetLabCache();
+    if (typeof stopAudio === 'function') stopAudio();
+    if (typeof loadTrial === 'function' && (s.phase === 'listening' || s.phase === 'answered')) loadTrial();
     s.playToken += 1;
     stopPlayback({ reset: true });
     if (audio.ctx) audio.stopAll();
