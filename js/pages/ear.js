@@ -1216,7 +1216,36 @@ export function renderEar(root) {
     }
   }
 
+  function playAB(which) {
+    handleSample(which);
+  }
+
+  function syncModeUI() {
+    syncMaterialUI();
+  }
+
+  sourcePanelEl.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (ui.panel === 'apple') searchApple();
+    else if (ui.panel === 'youtube') searchYoutube();
+  });
+
+  sourcePanelEl.addEventListener('change', (event) => {
+    const input = event.target.closest('input[type="file"]');
+    if (input && input.files && input.files[0]) loadLocalFile(input.files[0]);
+  });
+
   function handleClick(event) {
+    const srcBtn = event.target.closest('[data-source-tab]');
+    if (srcBtn) { setSourcePanel(srcBtn.dataset.sourceTab); return; }
+    const prevBtn = event.target.closest('[data-use-preview]');
+    if (prevBtn) { usePreview(prevBtn.dataset.source || ui.panel, Number(prevBtn.dataset.usePreview)); return; }
+    const pickFileBtn = event.target.closest('[data-action="pick-file"], [data-pick-file]');
+    if (pickFileBtn) {
+      const inp = sourcePanelEl.querySelector('input[type="file"]');
+      if (inp) inp.click();
+      return;
+    }
     const target = event.target.closest('button, a');
     if (!target) return;
     if (target.dataset.action === 'start') {
