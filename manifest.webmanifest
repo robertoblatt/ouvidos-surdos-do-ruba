@@ -1,0 +1,53 @@
+{
+  "id": "/",
+  "name": "Ouvidos Surdos do Ruba — Aplicativo de Percepção Audiófila",
+  "short_name": "Ouvidos Surdos",
+  "description": "Treino de percepção auditiva, equalização paramétrica e análise de áudio.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/#/inicio",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "browser"],
+  "orientation": "any",
+  "background_color": "#090d19",
+  "theme_color": "#090d19",
+  "categories": ["education", "music", "utilities"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Treino de ouvido",
+      "short_name": "Treino de ouvido",
+      "description": "Ir direto para o treino de percepção auditiva em cinco faixas",
+      "url": "/#/ouvido",
+      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Analisar uma música",
+      "short_name": "Analisar música",
+      "description": "Buscar uma música e estimar BPM, tom, energia e dançabilidade",
+      "url": "/#/musicas",
+      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

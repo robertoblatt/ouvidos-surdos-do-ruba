@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Marca do Teoria Musical">
+  <defs>
+    <linearGradient id="tm-bg" x1="56" y1="32" x2="456" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7C5CFF"/>
+      <stop offset="0.5" stop-color="#3D6BFF"/>
+      <stop offset="1" stop-color="#20D4B4"/>
+    </linearGradient>
+    <radialGradient id="tm-glow" cx="0.16" cy="0.1" r="0.9">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tm-label" x1="196" y1="206" x2="316" y2="306" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD08A"/>
+      <stop offset="1" stop-color="#FF6F9C"/>
+    </linearGradient>
+    <filter id="tm-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#060A18" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="124" fill="url(#tm-bg)"/>
+  <rect width="512" height="512" rx="124" fill="url(#tm-glow)"/>
+
+  <!-- Anéis de frequência: graves → agudos -->
+  <g fill="none" stroke-width="25" stroke-linecap="round" filter="url(#tm-shadow)">
+    <circle cx="256" cy="256" r="160" pathLength="100" stroke="#FFC36E" stroke-dasharray="16 84" transform="rotate(-90 256 256)"/>
+    <circle cx="256" cy="256" r="160" pathLength="100" stroke="#FF87A8" stroke-dasharray="16 84" transform="rotate(-18 256 256)"/>
+    <circle cx="256" cy="256" r="160" pathLength="100" stroke="#F5A5FF" stroke-dasharray="16 84" transform="rotate(54 256 256)"/>
+    <circle cx="256" cy="256" r="160" pathLength="100" stroke="#76C9FF" stroke-dasharray="16 84" transform="rotate(126 256 256)"/>
+    <circle cx="256" cy="256" r="160" pathLength="100" stroke="#5EF2C8" stroke-dasharray="16 84" transform="rotate(198 256 256)"/>
+  </g>
+
+  <!-- Disco -->
+  <circle cx="256" cy="256" r="112" fill="#0B1020" opacity="0.92"/>
+  <circle cx="256" cy="256" r="112" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
+  <circle cx="256" cy="256" r="92" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"/>
+  <circle cx="256" cy="256" r="74" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"/>
+  <path d="M 168 206 A 112 112 0 0 1 286 148" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="48" fill="url(#tm-label)"/>
+  <circle cx="256" cy="256" r="48" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="256" cy="256" r="10" fill="#0B1020"/>
+
+  <!-- Brilho da borda -->
+  <rect x="1.5" y="1.5" width="509" height="509" rx="122.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="3"/>
+</svg>
