@@ -124,7 +124,7 @@ function sidebarHtml() {
     <div class="sidebar-top">
       <a class="brand" href="#/inicio" aria-label="Ouvidos Surdos do Ruba — início">
         <img src="./assets/ruba-orelhudo.jpg" alt="" width="42" height="42">
-        <span class="brand-text"><strong>Ouvidos Surdos</strong><small>percepção · equalização · cabine</small></span>
+        <span class="brand-text"><strong>Ouvidos Surdos do Ruba</strong><small>percepção · equalização · cabine</small></span>
       </a>
       <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fechar menu">${icon('x', { size: 20 })}</button>
     </div>
