@@ -243,7 +243,53 @@ export function renderEar(root) {
     return `O servidor local respondeu com erro ${response.status}.`;
   }
 
+  async function fetchItunesDirect(term, limit = 5) {
+    const res = await fetch(`https://apple.com{encodeURIComponent(term)}&media=music&entity=song&limit=${limit}`);
+    if (!res.ok) throw new Error('Falha ao consultar catálogo Apple Music.');
+    const json = await res.json();
+    return (json.results || []).filter(r => r.previewUrl).map(r => ({
+      title: r.trackName || '',
+      artist: r.artistName || '',
+      album: r.collectionName || '',
+      artworkUrl: (r.artworkUrl100 || '').replace('100x100', '300x300'),
+      previewUrl: r.previewUrl,
+      durationSec: Math.round((r.trackTimeMillis || 30000) / 1000)
+    }));
+  }
+
   async function apiGet(path) {
+    const u = new URL(path, 'http://local');
+    if (u.pathname === '/api/search') {
+      const q = u.searchParams.get('q') || '';
+      const limit = Number(u.searchParams.get('limit') || 5);
+      return { results: await fetchItunesDirect(q, limit) };
+    }
+    if (u.pathname === '/api/resolve') {
+      const targetUrl = u.searchParams.get('url') || '';
+      if (/youtube\.com|youtu\.be/i.test(targetUrl)) {
+        const oembed = await fetch(`https://noembed.com{encodeURIComponent(targetUrl)}`);
+        const info = oembed.ok ? await oembed.json() : {};
+        const title = (info.title || '').replace(/\([^)]*\)|\[[^\]]*\]|official\s*(music\s*)?video|hd|4k|lyrics|letra/gi, ' ').replace(/\s+/g, ' ').trim();
+        if (!title) throw new Error('Não consegui ler o título deste vídeo do YouTube.');
+        const results = await fetchItunesDirect(title, 5);
+        return { kind: 'youtube', title: info.title || title, author: info.author_name || '', url: targetUrl, results };
+      }
+      if (/music\.apple\.com/i.test(targetUrl)) {
+        const idMatch = targetUrl.match(/[?&]i=(\d+)/) || targetUrl.match(/\/(\d+)(?:\?|$)/);
+        if (idMatch) {
+          const lk = await fetch(`https://apple.com{idMatch[1]}`);
+          const lj = await lk.json();
+          const item = (lj.results || []).find(r => r.previewUrl);
+          if (item) {
+            return { kind: 'apple', track: { title: item.trackName, artist: item.artistName, album: item.collectionName, artworkUrl: (item.artworkUrl100 || '').replace('100x100', '300x300'), previewUrl: item.previewUrl, durationSec: 30 } };
+          }
+        }
+        const slug = targetUrl.split('/').filter(Boolean).pop().replace(/[-_]/g, ' ');
+        const res = await fetchItunesDirect(slug, 1);
+        return { kind: 'apple', track: res[0] || null };
+      }
+      throw new Error('Link não reconhecido.');
+    }
     let response;
     try {
       response = await fetch(path, { headers: { Accept: 'application/json' } });
@@ -1223,6 +1269,13 @@ export function renderEar(root) {
   function syncModeUI() {
     syncMaterialUI();
   }
+
+  sourcePanelEl.addEventListener('input', (event) => {
+    const inp = event.target.closest('input');
+    if (!inp) return;
+    if (ui.panel === 'apple') ui.apple.query = inp.value;
+    else if (ui.panel === 'youtube') ui.youtube.query = inp.value;
+  });
 
   sourcePanelEl.addEventListener('submit', (event) => {
     event.preventDefault();
