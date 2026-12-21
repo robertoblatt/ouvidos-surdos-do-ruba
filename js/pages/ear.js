@@ -1210,7 +1210,7 @@ export function renderEar(root) {
     s.playing = null;
     labStatusEl.textContent = '';
     syncAudioUI();
-    syncModeUI();
+    if (typeof syncModeUI === "function") syncModeUI();
     if (s.phase === 'listening' || s.phase === 'answered' || s.phase === 'loading') {
       toast(`Próximas rodadas: ${modeLabel(mode)}.`, 'info', 2400);
     }
@@ -1290,7 +1290,7 @@ export function renderEar(root) {
   page.addEventListener('click', handleClick);
   window.addEventListener('keydown', handleKeydown);
 
-  syncModeUI();
+  if (typeof syncModeUI === "function") syncModeUI();
   renderChallenge();
   renderPersonal();
 

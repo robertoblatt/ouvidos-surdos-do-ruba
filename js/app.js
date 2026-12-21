@@ -123,7 +123,7 @@ function sidebarHtml() {
   return `<aside class="sidebar ${navOpen ? 'is-open' : ''}" id="sidebar" aria-label="Navegação principal">
     <div class="sidebar-top">
       <a class="brand" href="#/inicio" aria-label="Ouvidos Surdos do Ruba — início">
-        <img src="/assets/mark.svg" alt="" width="42" height="42">
+        <img src="./assets/mark.svg" alt="" width="42" height="42">
         <span class="brand-text"><strong>Ouvidos Surdos</strong><small>percepção · equalização · cabine</small></span>
       </a>
       <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fechar menu">${icon('x', { size: 20 })}</button>
@@ -388,7 +388,7 @@ function bootstrap() {
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch((error) => {
+      navigator.serviceWorker.register('./sw.js').catch((error) => {
         console.warn('Service worker não registrado:', error);
       });
     });
