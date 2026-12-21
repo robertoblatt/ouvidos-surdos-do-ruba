@@ -244,7 +244,7 @@ export function renderEar(root) {
   }
 
   async function fetchItunesDirect(term, limit = 5) {
-    const res = await fetch(`https://apple.com{encodeURIComponent(term)}&media=music&entity=song&limit=${limit}`);
+    const res = await fetch(`https://itunes.apple.com${encodeURIComponent(term)}&media=music&entity=song&limit=${limit}`);
     if (!res.ok) throw new Error('Falha ao consultar catálogo Apple Music.');
     const json = await res.json();
     return (json.results || []).filter(r => r.previewUrl).map(r => ({
@@ -267,7 +267,7 @@ export function renderEar(root) {
     if (u.pathname === '/api/resolve') {
       const targetUrl = u.searchParams.get('url') || '';
       if (/youtube\.com|youtu\.be/i.test(targetUrl)) {
-        const oembed = await fetch(`https://noembed.com{encodeURIComponent(targetUrl)}`);
+        const oembed = await fetch(`https://noembed.com/embed?url=${encodeURIComponent(targetUrl)}`);
         const info = oembed.ok ? await oembed.json() : {};
         const title = (info.title || '').replace(/\([^)]*\)|\[[^\]]*\]|official\s*(music\s*)?video|hd|4k|lyrics|letra/gi, ' ').replace(/\s+/g, ' ').trim();
         if (!title) throw new Error('Não consegui ler o título deste vídeo do YouTube.');
@@ -277,7 +277,7 @@ export function renderEar(root) {
       if (/music\.apple\.com/i.test(targetUrl)) {
         const idMatch = targetUrl.match(/[?&]i=(\d+)/) || targetUrl.match(/\/(\d+)(?:\?|$)/);
         if (idMatch) {
-          const lk = await fetch(`https://apple.com{idMatch[1]}`);
+          const lk = await fetch(`https://itunes.apple.com${idMatch[1]}`);
           const lj = await lk.json();
           const item = (lj.results || []).find(r => r.previewUrl);
           if (item) {
