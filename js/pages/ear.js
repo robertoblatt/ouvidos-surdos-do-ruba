@@ -545,7 +545,7 @@ export function renderEar(root) {
   async function decodePreview(previewUrl) {
     if (!safeHttps(previewUrl)) throw new Error('Este resultado não tem preview disponível.');
     await audio.init();
-    const response = await fetch(`/api/audio?url=${encodeURIComponent(previewUrl)}`);
+    const response = await fetch(previewUrl);
     if (!response.ok) throw new Error(await apiErrorText(response));
     const bytes = await response.arrayBuffer();
     const decoded = await audio.ctx.decodeAudioData(bytes);
