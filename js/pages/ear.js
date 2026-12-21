@@ -248,10 +248,10 @@ export function renderEar(root) {
     if (!res.ok) throw new Error('Falha ao consultar catálogo Apple Music.');
     const json = await res.json();
     return (json.results || []).filter(r => r.previewUrl).map(r => ({
-      title: r.trackName || '',
+      id: r.trackId || Math.random(),
       artist: r.artistName || '',
       album: r.collectionName || '',
-      artworkUrl: (r.artworkUrl100 || '').replace('100x100', '300x300'),
+      artwork: (r.artworkUrl100 || '').replace('100x100', '300x300'),
       previewUrl: r.previewUrl,
       durationSec: Math.round((r.trackTimeMillis || 30000) / 1000)
     }));
@@ -1291,8 +1291,8 @@ export function renderEar(root) {
   function handleClick(event) {
     const srcBtn = event.target.closest('[data-source-tab]');
     if (srcBtn) { setSourcePanel(srcBtn.dataset.sourceTab); return; }
-    const prevBtn = event.target.closest('[data-use-preview]');
-    if (prevBtn) { usePreview(prevBtn.dataset.source || ui.panel, Number(prevBtn.dataset.usePreview)); return; }
+    const prevBtn = event.target.closest('[data-preview-use]');
+    if (prevBtn) { usePreview(prevBtn.dataset.previewUse, Number(prevBtn.dataset.previewIndex)); return; }
     const pickFileBtn = event.target.closest('[data-action="pick-file"], [data-pick-file]');
     if (pickFileBtn) {
       const inp = sourcePanelEl.querySelector('input[type="file"]');
